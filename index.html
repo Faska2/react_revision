@@ -1,0 +1,1611 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ReactDev — Complete Beginner Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #18181f;
+    --bg4: #1e1e28;
+    --accent: #e8ff47;
+    --accent2: #ff6b6b;
+    --accent3: #47c5ff;
+    --accent4: #b47fff;
+    --text: #e8e8f0;
+    --muted: #7a7a9a;
+    --border: rgba(255,255,255,0.07);
+    --border-accent: rgba(232,255,71,0.2);
+    --code-bg: #0d0d14;
+    --success: #52e07c;
+    --warning: #ffb347;
+    --danger: #ff6b6b;
+    --info: #47c5ff;
+    --radius: 12px;
+    --radius-sm: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lora', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.8;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ── LAYOUT ── */
+  .app { display: flex; min-height: 100vh; position: relative; z-index: 1; }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 270px;
+    flex-shrink: 0;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .sidebar-brand {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    font-size: 13px;
+    color: #0a0a0f;
+    letter-spacing: -0.5px;
+  }
+
+  .brand-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  .brand-tagline {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .progress-wrap {
+    padding: 12px 24px 0;
+  }
+
+  .progress-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .progress-track {
+    height: 3px;
+    background: var(--bg4);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .nav-section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 16px 24px 8px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 24px;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    border-left: 2px solid transparent;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .nav-item:hover {
+    color: var(--text);
+    background: rgba(255,255,255,0.03);
+  }
+
+  .nav-item.active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: rgba(232,255,71,0.05);
+    font-weight: 600;
+  }
+
+  .nav-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--bg4);
+    background: var(--bg3);
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .nav-item.active .nav-num {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+  }
+
+  .nav-btn {
+    flex: 1;
+    padding: 8px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .nav-btn:hover:not(:disabled) {
+    background: var(--bg4);
+    color: var(--text);
+    border-color: rgba(255,255,255,0.15);
+  }
+
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 48px 60px;
+    max-width: 820px;
+  }
+
+  .main::-webkit-scrollbar { width: 4px; }
+  .main::-webkit-scrollbar-track { background: transparent; }
+  .main::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* ── SECTION ── */
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── TOPIC HEADER ── */
+  .topic-header {
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topic-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .topic-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .topic-header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+  }
+
+  .topic-subtitle {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 32px 0 12px;
+    letter-spacing: -0.3px;
+  }
+
+  h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent3);
+    margin: 20px 0 8px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  p {
+    color: #b8b8d0;
+    margin: 10px 0;
+    font-size: 15px;
+  }
+
+  em { font-style: italic; color: var(--text); }
+
+  strong { font-weight: 600; color: var(--text); }
+
+  code {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--accent);
+  }
+
+  /* ── CODE BLOCKS ── */
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-x: auto;
+    margin: 16px 0;
+    color: #c8c8e8;
+    position: relative;
+  }
+
+  pre::before {
+    content: 'PHP / BLADE';
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  pre.bash::before { content: 'TERMINAL'; color: var(--success); }
+  pre.blade::before { content: 'BLADE'; color: var(--accent4); }
+  pre.php::before { content: 'PHP'; color: var(--accent3); }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin: 14px 0;
+  }
+
+  .card h3 {
+    font-size: 13px;
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+
+  .card p, .card li {
+    font-size: 13.5px;
+    color: #9090b0;
+    line-height: 1.7;
+  }
+
+  .card ul { padding-left: 18px; }
+  .card li { margin: 4px 0; }
+
+  /* ── ANNOTATION CARDS ── */
+  .annotations {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: -8px 0 16px;
+  }
+
+  .annotation {
+    display: flex;
+    gap: 0;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .annotation:last-child { border-bottom: none; }
+
+  .annotation .ln {
+    background: var(--code-bg);
+    border-right: 1px solid var(--border);
+    padding: 8px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    min-width: 60px;
+    display: flex;
+    align-items: center;
+  }
+
+  .annotation .desc {
+    padding: 8px 16px;
+    color: #9090b0;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+  }
+
+  .annotation .desc strong { color: var(--accent3); font-weight: 500; }
+
+  /* ── ALERT BOXES ── */
+  .alert {
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 14px;
+    font-family: 'Lora', serif;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  .alert-warning {
+    background: rgba(255,107,107,0.08);
+    border: 1px solid rgba(255,107,107,0.2);
+    color: #ff9a9a;
+  }
+
+  .alert-tip {
+    background: rgba(82,224,124,0.07);
+    border: 1px solid rgba(82,224,124,0.2);
+    color: #7de8a0;
+  }
+
+  .alert-info {
+    background: rgba(71,197,255,0.07);
+    border: 1px solid rgba(71,197,255,0.2);
+    color: #85d8ff;
+  }
+
+  /* ── DIAGRAM ── */
+  .diagram {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin: 16px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .diagram::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(232,255,71,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .diagram-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 8px 0;
+    flex-wrap: wrap;
+  }
+
+  .dbox {
+    padding: 8px 18px;
+    border-radius: var(--radius-sm);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid;
+    text-align: center;
+  }
+
+  .dbox-blue { background: rgba(71,197,255,0.1); border-color: rgba(71,197,255,0.25); color: var(--info); }
+  .dbox-amber { background: rgba(255,179,71,0.1); border-color: rgba(255,179,71,0.25); color: var(--warning); }
+  .dbox-green { background: rgba(82,224,124,0.1); border-color: rgba(82,224,124,0.25); color: var(--success); }
+  .dbox-red { background: rgba(255,107,107,0.1); border-color: rgba(255,107,107,0.25); color: var(--danger); }
+  .dbox-accent { background: rgba(232,255,71,0.1); border-color: rgba(232,255,71,0.25); color: var(--accent); }
+
+  .darrow { color: var(--muted); font-size: 18px; }
+
+  .diagram-caption {
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── TWO COLUMN ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0;
+  }
+
+  /* ── FOLDER TREE ── */
+  .folder-tree {
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+    line-height: 2;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent4);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+  }
+
+  .folder-tree .dir { color: var(--accent3); font-weight: 500; }
+  .folder-tree .desc { color: var(--muted); font-size: 11px; margin-left: 6px; }
+
+  /* ── EXERCISE BOX ── */
+  .exercise-box {
+    border: 1px solid rgba(232,255,71,0.15);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 24px 0;
+    background: rgba(232,255,71,0.02);
+  }
+
+  .exercise-header {
+    padding: 14px 20px;
+    background: rgba(232,255,71,0.05);
+    border-bottom: 1px solid rgba(232,255,71,0.1);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  .exercise-header:hover { background: rgba(232,255,71,0.08); }
+
+  .exercise-toggle {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    transition: transform 0.2s;
+  }
+
+  .exercise-header.open .exercise-toggle { transform: rotate(180deg); }
+
+  .exercise-body {
+    padding: 20px;
+    display: none;
+    font-size: 14px;
+  }
+
+  .exercise-body.open { display: block; }
+  .exercise-body p { margin-bottom: 12px; }
+
+  .solution-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 7px 14px;
+    background: rgba(180,127,255,0.1);
+    border: 1px solid rgba(180,127,255,0.25);
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent4);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .solution-btn:hover { background: rgba(180,127,255,0.18); }
+
+  .solution { display: none; margin-top: 14px; border-top: 1px solid var(--border); padding-top: 14px; }
+  .solution.open { display: block; }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+
+  .badge-accent { background: rgba(232,255,71,0.12); border: 1px solid rgba(232,255,71,0.25); color: var(--accent); }
+  .badge-blue { background: rgba(71,197,255,0.1); border: 1px solid rgba(71,197,255,0.2); color: var(--info); }
+  .badge-purple { background: rgba(180,127,255,0.1); border: 1px solid rgba(180,127,255,0.2); color: var(--accent4); }
+
+  /* ── LIST STYLES ── */
+  ul.styled { padding-left: 0; list-style: none; }
+  ul.styled li {
+    padding: 5px 0 5px 20px;
+    position: relative;
+    font-size: 14.5px;
+    color: #9090b0;
+  }
+  ul.styled li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  ol.styled { padding-left: 0; list-style: none; counter-reset: step; }
+  ol.styled li {
+    padding: 6px 0 6px 32px;
+    position: relative;
+    font-size: 14.5px;
+    color: #9090b0;
+    counter-increment: step;
+  }
+  ol.styled li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    width: 22px;
+    height: 22px;
+    background: var(--bg4);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 7px;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 3px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { padding: 28px 24px; }
+    .two-col { grid-template-columns: 1fr; }
+    .topic-header h1 { font-size: 28px; }
+  }
+
+  /* ── STEP INDICATOR ── */
+  .step-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .step-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--bg4);
+    transition: all 0.3s;
+  }
+  .step-dot.active { background: var(--accent); width: 20px; border-radius: 3px; }
+  .step-dot.done { background: var(--muted); }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-logo">
+      <div class="brand-icon">R</div>
+      <span class="brand-name">ReactDev</span>
+    </div>
+    <div class="brand-tagline">Complete Beginner Course</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Progress</span><span id="prog-pct">6%</span></div>
+    <div class="progress-track"><div class="progress-fill" id="prog-bar" style="width:6%"></div></div>
+  </div>
+  <div class="nav-section-label">Topics</div>
+  <div id="nav-list"></div>
+  <div class="sidebar-footer">
+    <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">Prev</button>
+    <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="main"></div>
+
+</div>
+
+<script>
+const TOPICS = [
+  {
+    num:"01", chapter:"Chapter 01 — Getting Started", phase:"Phase 1 — Foundations",
+    title:"What is React?",
+    subtitle:"A JavaScript library for building fast, interactive user interfaces",
+    sections:[
+      {type:"body",text:"Imagine you're building a dashboard. You could manually update every element with <code>document.getElementById</code> every time data changes — from scratch, for every interaction. Or you could use React: a tool that watches your data and automatically updates only the parts of the page that need to change."},
+      {type:"heading",text:"Three core ideas"},
+      {type:"body",text:"<strong style='color:#fff;font-weight:500'>Components</strong> — your UI is split into small, reusable pieces. <strong style='color:#fff;font-weight:500'>Declarative</strong> — you describe what the UI should look like, not how to update it. <strong style='color:#fff;font-weight:500'>Virtual DOM</strong> — React keeps a fast in-memory copy and only touches the real DOM where needed."},
+      {type:"heading",text:"React vs vanilla JS"},
+      {type:"code",text:`<span class="cm">// Vanilla JS — you manage the DOM manually</span>
+<span class="fn">document</span>.getElementById(<span class="str">'count'</span>).textContent = count;
+
+<span class="cm">// React — describe the result, React handles the DOM</span>
+<span class="kw">return</span> <span class="tag">&lt;p&gt;</span>{count}<span class="tag">&lt;/p&gt;</span>;`},
+      {type:"heading",text:"Why companies use React"},
+      {type:"hbox",title:"What React gives you out of the box",items:["Component reuse — build once, use everywhere","Automatic DOM updates when data changes","Massive ecosystem: routing, state, UI libraries","React Native — same skills, mobile apps","Most in-demand frontend skill for internships"]}
+    ],
+    exercise:"Answer in your own words:\n1. What problem does React solve that vanilla JS struggles with?\n2. What is the Virtual DOM and why does it matter?\n3. What is the difference between a library (React) vs a framework (Laravel)?"
+  },
+  {
+    num:"02", chapter:"Chapter 01 — Getting Started", phase:"Phase 1 — Foundations",
+    title:"Creating a React project",
+    subtitle:"Scaffold a modern React app in under 60 seconds using Vite",
+    sections:[
+      {type:"heading",text:"What is Vite?"},
+      {type:"body",text:"Vite is a build tool that starts your dev server instantly and serves files using native ES modules. It's much faster than the old Create React App. Think of it like Laravel's artisan serve but for React."},
+      {type:"heading",text:"Setup commands"},
+      {type:"code",text:`<span class="cm"># 1. Create the project</span>
+<span class="fn">npm</span> create vite@latest my-app <span class="kw">--</span> <span class="kw">--template</span> react
+
+<span class="cm"># 2. Enter the folder</span>
+<span class="fn">cd</span> my-app
+
+<span class="cm"># 3. Install dependencies</span>
+<span class="fn">npm</span> install
+
+<span class="cm"># 4. Start dev server</span>
+<span class="fn">npm</span> run dev`},
+      {type:"hbox",title:"Key files you need to know",items:["src/main.jsx — entry point, mounts App into index.html","src/App.jsx — your root component","src/assets/ — images and fonts","index.html — the single HTML shell React lives in","vite.config.js — build configuration"]}
+    ],
+    exercise:"Create a new Vite React project called react-bootcamp. Run it and share what you see at localhost:5173."
+  },
+  {
+    num:"03", chapter:"Chapter 02 — JSX & Components", phase:"Phase 1 — Foundations",
+    title:"JSX",
+    subtitle:"HTML-like syntax that compiles to JavaScript — the language of React UIs",
+    sections:[
+      {type:"heading",text:"What is JSX?"},
+      {type:"body",text:"JSX looks like HTML but it's actually JavaScript. When you write <code>&lt;h1&gt;Hello&lt;/h1&gt;</code> in a .jsx file, Babel compiles it to <code>React.createElement('h1', null, 'Hello')</code>. You never write that yourself — JSX is the shorthand."},
+      {type:"hbox",title:"Critical JSX rules",items:["Always return one root element — wrap in &lt;div&gt; or &lt;&gt;","className instead of class (class is a JS keyword)","Self-close empty tags: &lt;img /&gt; not &lt;img&gt;","Expressions in curly braces: {name}, {2 + 2}","camelCase attributes: onClick, onChange, htmlFor"]},
+      {type:"heading",text:"JSX example"},
+      {type:"code",text:`<span class="kw">function</span> <span class="fn">Greeting</span>() {
+  <span class="kw">const</span> name = <span class="str">"Youssef"</span>;
+  <span class="kw">const</span> isLoggedIn = <span class="kw">true</span>;
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="attr">className</span>=<span class="str">"card"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;h1&gt;</span>Hello, {name}<span class="tag">&lt;/h1&gt;</span>
+      <span class="tag">&lt;p&gt;</span>2 + 2 = {2 + 2}<span class="tag">&lt;/p&gt;</span>
+      <span class="tag">&lt;p&gt;</span>{isLoggedIn ? <span class="str">"Welcome!"</span> : <span class="str">"Please log in"</span>}<span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}`}
+    ],
+    exercise:"In App.jsx, create JSX that displays: your name, today's date using {new Date().toLocaleDateString()}, and a math expression like {5 * 8}."
+  },
+  {
+    num:"04", chapter:"Chapter 02 — JSX & Components", phase:"Phase 1 — Foundations",
+    title:"Components",
+    subtitle:"The building blocks of every React application",
+    sections:[
+      {type:"heading",text:"What is a component?"},
+      {type:"body",text:"A component is a JavaScript function that returns JSX. Every piece of UI — a button, a navbar, a page — is a component. They nest inside each other like HTML elements, but each carries its own logic."},
+      {type:"code",text:`<span class="cm">// src/components/UserCard.jsx</span>
+<span class="kw">function</span> <span class="fn">UserCard</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div</span> <span class="attr">className</span>=<span class="str">"card"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;h2&gt;</span>Youssef<span class="tag">&lt;/h2&gt;</span>
+      <span class="tag">&lt;p&gt;</span>Frontend Developer Intern<span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}
+
+<span class="kw">export default</span> UserCard;
+
+<span class="cm">// Use it in App.jsx:</span>
+<span class="kw">import</span> UserCard <span class="kw">from</span> <span class="str">'./components/UserCard'</span>;
+<span class="kw">function</span> <span class="fn">App</span>() { <span class="kw">return</span> <span class="tag">&lt;UserCard /&gt;</span>; }`},
+      {type:"hbox",title:"Component rules",items:["Name must start with uppercase: UserCard not usercard","One component per file — same name as the file","Always export the component (export default)","Keep it focused on one job — split if it grows big","Store in src/components/ folder"]}
+    ],
+    exercise:"Create a ProfileCard component that shows name, role, and location. Import and render it 3 times in App.jsx."
+  },
+  {
+    num:"05", chapter:"Chapter 02 — JSX & Components", phase:"Phase 1 — Foundations",
+    title:"Props",
+    subtitle:"Pass data into components — like function arguments for your UI",
+    sections:[
+      {type:"heading",text:"What are props?"},
+      {type:"body",text:"Props (short for properties) let you pass data from a parent component into a child. This is how you make components reusable — same component, different data. Like Laravel Blade's @include with variables."},
+      {type:"code",text:`<span class="cm">// Child receives props via destructuring</span>
+<span class="kw">function</span> <span class="fn">ProfileCard</span>({ name, role, location = <span class="str">"Morocco"</span> }) {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div&gt;</span>
+      <span class="tag">&lt;h2&gt;</span>{name}<span class="tag">&lt;/h2&gt;</span>
+      <span class="tag">&lt;p&gt;</span>{role} — {location}<span class="tag">&lt;/p&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}
+
+<span class="cm">// Parent passes props as attributes</span>
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;&gt;</span>
+      <span class="tag">&lt;ProfileCard</span> <span class="attr">name</span>=<span class="str">"Youssef"</span> <span class="attr">role</span>=<span class="str">"Dev"</span> <span class="tag">/&gt;</span>
+      <span class="tag">&lt;ProfileCard</span> <span class="attr">name</span>=<span class="str">"Sara"</span> <span class="attr">role</span>=<span class="str">"Designer"</span> <span class="attr">location</span>=<span class="str">"Casablanca"</span> <span class="tag">/&gt;</span>
+    <span class="tag">&lt;/&gt;</span>
+  );
+}`}
+    ],
+    exercise:"Update ProfileCard to accept props. Render it 3 times with different name, role, and location values. Add a default value for location."
+  },
+  {
+    num:"06", chapter:"Chapter 03 — State & Events", phase:"Phase 2 — Core Mechanics",
+    title:"State and useState",
+    subtitle:"Give your components memory — values that trigger re-renders when they change",
+    sections:[
+      {type:"heading",text:"What is state?"},
+      {type:"body",text:"Props come from the parent and are read-only. State is data that lives inside the component and can change. When state changes, React re-renders the component automatically. No manual DOM updates needed."},
+      {type:"code",text:`<span class="kw">import</span> { useState } <span class="kw">from</span> <span class="str">'react'</span>;
+
+<span class="kw">function</span> <span class="fn">Counter</span>() {
+  <span class="cm">// [value, setter] = useState(initialValue)</span>
+  <span class="kw">const</span> [count, setCount] = useState(0);
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div&gt;</span>
+      <span class="tag">&lt;p&gt;</span>Count: {count}<span class="tag">&lt;/p&gt;</span>
+      <span class="tag">&lt;button</span> <span class="attr">onClick</span>={() => setCount(count + 1)}<span class="tag">&gt;</span>
+        Increment
+      <span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}`},
+      {type:"hbox",title:"Common mistakes with useState",items:["Never mutate state directly: count++ won't trigger re-render","Always use the setter: setCount(count + 1)","State updates are asynchronous — don't read right after setting","Each component has its own isolated state"]}
+    ],
+    exercise:"Build a LikeButton component. Shows a heart and a count. Each click increments. Bonus: toggle between liked/not liked with different styles."
+  },
+  {
+    num:"07", chapter:"Chapter 03 — State & Events", phase:"Phase 2 — Core Mechanics",
+    title:"Event handling",
+    subtitle:"Listen and respond to user interactions — clicks, inputs, submits",
+    sections:[
+      {type:"heading",text:"How events work in React"},
+      {type:"body",text:"React event handlers are camelCase attributes that receive a function reference — not a function call. Never write <code>onClick={handleClick()}</code> with parentheses; that calls it immediately during render."},
+      {type:"code",text:`<span class="kw">function</span> <span class="fn">EventDemo</span>() {
+  <span class="kw">function</span> <span class="fn">handleClick</span>(e) {
+    console.log(<span class="str">'Clicked!'</span>, e.target);
+  }
+
+  <span class="kw">function</span> <span class="fn">handleChange</span>(e) {
+    console.log(<span class="str">'Value:'</span>, e.target.value);
+  }
+
+  <span class="kw">function</span> <span class="fn">handleSubmit</span>(e) {
+    e.<span class="fn">preventDefault</span>(); <span class="cm">// stop page reload</span>
+    console.log(<span class="str">'submitted'</span>);
+  }
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;div&gt;</span>
+      <span class="tag">&lt;button</span> <span class="attr">onClick</span>={handleClick}<span class="tag">&gt;</span>Click me<span class="tag">&lt;/button&gt;</span>
+      <span class="tag">&lt;input</span> <span class="attr">onChange</span>={handleChange} <span class="tag">/&gt;</span>
+      <span class="tag">&lt;form</span> <span class="attr">onSubmit</span>={handleSubmit}<span class="tag">&gt;</span>...<span class="tag">&lt;/form&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}`}
+    ],
+    exercise:"Build a ColorBox component. 3 buttons (Red, Blue, Green). Clicking each changes the background color of a div below."
+  },
+  {
+    num:"08", chapter:"Chapter 04 — Rendering", phase:"Phase 2 — Core Mechanics",
+    title:"Conditional rendering",
+    subtitle:"Show or hide parts of your UI based on state or props",
+    sections:[
+      {type:"heading",text:"Three patterns"},
+      {type:"body",text:"React uses plain JavaScript for conditionals — no special directives like Vue's v-if. You have three common approaches depending on the situation."},
+      {type:"code",text:`<span class="cm">// 1. Ternary — show one thing or another</span>
+{isLoggedIn ? <span class="tag">&lt;Dashboard /&gt;</span> : <span class="tag">&lt;Login /&gt;</span>}
+
+<span class="cm">// 2. && — show only when true</span>
+{hasError && <span class="tag">&lt;ErrorMessage /&gt;</span>}
+
+<span class="cm">// 3. Early return — whole component conditional</span>
+<span class="kw">if</span> (!user) <span class="kw">return</span> <span class="tag">&lt;p&gt;</span>Loading...<span class="tag">&lt;/p&gt;</span>;
+<span class="kw">return</span> <span class="tag">&lt;UserProfile</span> <span class="attr">user</span>={user} <span class="tag">/&gt;</span>;`},
+      {type:"hbox",title:"Common mistakes",items:["0 && <X/> renders '0' — use !!value && <X/> or ternary","Don't nest ternaries — extract to a variable instead","Conditional hooks inside if blocks will break React"]}
+    ],
+    exercise:"Build a toggle that shows/hides a secret message. The button text changes between 'Show' and 'Hide'."
+  },
+  {
+    num:"09", chapter:"Chapter 04 — Rendering", phase:"Phase 2 — Core Mechanics",
+    title:"Lists and keys",
+    subtitle:"Render arrays of data dynamically using .map()",
+    sections:[
+      {type:"heading",text:"Rendering lists"},
+      {type:"body",text:"Use <code>.map()</code> to transform an array of data into an array of JSX. React requires a unique <code>key</code> prop on each item so it can track additions, removals, and reorders efficiently."},
+      {type:"code",text:`<span class="kw">function</span> <span class="fn">UserList</span>() {
+  <span class="kw">const</span> users = [
+    { id: 1, name: <span class="str">"Youssef"</span>, role: <span class="str">"Dev"</span> },
+    { id: 2, name: <span class="str">"Sara"</span>,    role: <span class="str">"Designer"</span> },
+    { id: 3, name: <span class="str">"Omar"</span>,    role: <span class="str">"PM"</span> },
+  ];
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;ul&gt;</span>
+      {users.<span class="fn">map</span>(user => (
+        <span class="tag">&lt;li</span> <span class="attr">key</span>={user.id}<span class="tag">&gt;</span>
+          {user.name} — {user.role}
+        <span class="tag">&lt;/li&gt;</span>
+      ))}
+    <span class="tag">&lt;/ul&gt;</span>
+  );
+}`},
+      {type:"hbox",title:"Key rules",items:["Key must be unique among siblings, not globally","Never use array index as key if the list can reorder","Keys are not passed as props — don't try to read them","Keys help React detect changes, deletions, additions"]}
+    ],
+    exercise:"Create a ProductList component. Define 4 products (id, name, price) and render them as cards using .map() with proper keys."
+  },
+  {
+    num:"10", chapter:"Chapter 05 — Forms", phase:"Phase 2 — Core Mechanics",
+    title:"Forms and controlled components",
+    subtitle:"Let React be the single source of truth for all input values",
+    sections:[
+      {type:"heading",text:"Controlled vs uncontrolled"},
+      {type:"body",text:"In a controlled component, React state drives every input value. Every keystroke updates state, and the input displays what's in state. This gives you complete control for validation, formatting, and submission."},
+      {type:"code",text:`<span class="kw">function</span> <span class="fn">LoginForm</span>() {
+  <span class="kw">const</span> [email, setEmail]       = useState(<span class="str">''</span>);
+  <span class="kw">const</span> [password, setPassword] = useState(<span class="str">''</span>);
+
+  <span class="kw">function</span> <span class="fn">handleSubmit</span>(e) {
+    e.<span class="fn">preventDefault</span>(); <span class="cm">// prevent page reload</span>
+    console.log({ email, password });
+  }
+
+  <span class="kw">return</span> (
+    <span class="tag">&lt;form</span> <span class="attr">onSubmit</span>={handleSubmit}<span class="tag">&gt;</span>
+      <span class="tag">&lt;input</span>
+        <span class="attr">value</span>={email}
+        <span class="attr">onChange</span>={e => setEmail(e.target.value)}
+      <span class="tag">/&gt;</span>
+      <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="str">"password"</span>
+        <span class="attr">value</span>={password}
+        <span class="attr">onChange</span>={e => setPassword(e.target.value)}
+      <span class="tag">/&gt;</span>
+      <span class="tag">&lt;button</span> <span class="attr">type</span>=<span class="str">"submit"</span><span class="tag">&gt;</span>Login<span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;/form&gt;</span>
+  );
+}`}
+    ],
+    exercise:"Build a registration form with name, email, password. On submit: call e.preventDefault() and display the entered data below the form."
+  },
+  {
+    num:"11", chapter:"Chapter 06 — Hooks", phase:"Phase 3 — Data & Side Effects",
+    title:"useEffect",
+    subtitle:"Run side effects after render — timers, subscriptions, data fetching",
+    sections:[
+      {type:"heading",text:"What is a side effect?"},
+      {type:"body",text:"Anything outside the normal render flow: fetching data, setting a timer, updating document.title, subscribing to events. useEffect runs after every render by default, but the dependency array controls when."},
+      {type:"code",text:`<span class="cm">// Runs once on mount (empty [])</span>
+useEffect(() => { <span class="fn">fetchData</span>(); }, []);
+
+<span class="cm">// Runs when 'count' changes</span>
+useEffect(() => {
+  document.title = <span class="str">\`Count: \${count}\`</span>;
+}, [count]);
+
+<span class="cm">// Cleanup — runs on unmount</span>
+useEffect(() => {
+  <span class="kw">const</span> timer = setInterval(() => {}, 1000);
+  <span class="kw">return</span> () => clearInterval(timer); <span class="cm">// cleanup</span>
+}, []);`},
+      {type:"hbox",title:"Dependency array guide",items:["[] — run once when component mounts","[value] — run when 'value' changes","No array — run after every single render","Return a function to clean up (timers, listeners)"]}
+    ],
+    exercise:"Build a live clock that shows HH:MM:SS, updated every second using useEffect and setInterval. Clean up the interval on unmount."
+  },
+  {
+    num:"12", chapter:"Chapter 06 — Hooks", phase:"Phase 3 — Data & Side Effects",
+    title:"Fetching API data",
+    subtitle:"Load real data from REST APIs using fetch inside useEffect",
+    sections:[
+      {type:"heading",text:"The standard pattern"},
+      {type:"body",text:"Three states to manage: data (the result), loading (show a spinner), and error (show a message). Fetch inside useEffect with [], process the response, set state. This pattern appears in every real React app."},
+      {type:"code",text:`<span class="kw">function</span> <span class="fn">PostList</span>() {
+  <span class="kw">const</span> [posts, setPosts]     = useState([]);
+  <span class="kw">const</span> [loading, setLoading] = useState(<span class="kw">true</span>);
+  <span class="kw">const</span> [error, setError]     = useState(<span class="kw">null</span>);
+
+  useEffect(() => {
+    <span class="fn">fetch</span>(<span class="str">'https://jsonplaceholder.typicode.com/posts'</span>)
+      .<span class="fn">then</span>(res => res.<span class="fn">json</span>())
+      .<span class="fn">then</span>(data => { setPosts(data); setLoading(<span class="kw">false</span>); })
+      .<span class="fn">catch</span>(err => { setError(err.message); setLoading(<span class="kw">false</span>); });
+  }, []);
+
+  <span class="kw">if</span> (loading) <span class="kw">return</span> <span class="tag">&lt;p&gt;</span>Loading...<span class="tag">&lt;/p&gt;</span>;
+  <span class="kw">if</span> (error)   <span class="kw">return</span> <span class="tag">&lt;p&gt;</span>Error: {error}<span class="tag">&lt;/p&gt;</span>;
+  <span class="kw">return</span> <span class="tag">&lt;ul&gt;</span>{posts.<span class="fn">map</span>(p => <span class="tag">&lt;li</span> <span class="attr">key</span>={p.id}<span class="tag">&gt;</span>{p.title}<span class="tag">&lt;/li&gt;</span>)}<span class="tag">&lt;/ul&gt;</span>;
+}`}
+    ],
+    exercise:"Fetch posts from jsonplaceholder.typicode.com/posts. Show the first 10. Display loading and error states. Each post shows its title and body."
+  },
+  {
+    num:"13", chapter:"Chapter 07 — Navigation", phase:"Phase 3 — Data & Side Effects",
+    title:"React Router",
+    subtitle:"Multi-page navigation in a single-page application",
+    sections:[
+      {type:"heading",text:"Setup"},
+      {type:"code",text:`npm install react-router-dom`},
+      {type:"heading",text:"Router setup"},
+      {type:"code",text:`<span class="kw">import</span> { BrowserRouter, Routes, Route, Link } <span class="kw">from</span> <span class="str">'react-router-dom'</span>;
+
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">return</span> (
+    <span class="tag">&lt;BrowserRouter&gt;</span>
+      <span class="tag">&lt;nav&gt;</span>
+        <span class="tag">&lt;Link</span> <span class="attr">to</span>=<span class="str">"/"</span><span class="tag">&gt;</span>Home<span class="tag">&lt;/Link&gt;</span>
+        <span class="tag">&lt;Link</span> <span class="attr">to</span>=<span class="str">"/about"</span><span class="tag">&gt;</span>About<span class="tag">&lt;/Link&gt;</span>
+      <span class="tag">&lt;/nav&gt;</span>
+      <span class="tag">&lt;Routes&gt;</span>
+        <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="str">"/"</span>          <span class="attr">element</span>={<span class="tag">&lt;Home /&gt;</span>} <span class="tag">/&gt;</span>
+        <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="str">"/about"</span>    <span class="attr">element</span>={<span class="tag">&lt;About /&gt;</span>} <span class="tag">/&gt;</span>
+        <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="str">"/users/:id"</span> <span class="attr">element</span>={<span class="tag">&lt;UserDetail /&gt;</span>} <span class="tag">/&gt;</span>
+      <span class="tag">&lt;/Routes&gt;</span>
+    <span class="tag">&lt;/BrowserRouter&gt;</span>
+  );
+}
+
+<span class="cm">// Access URL param in UserDetail:</span>
+<span class="kw">const</span> { id } = <span class="fn">useParams</span>();`}
+    ],
+    exercise:"Set up React Router with 3 pages: Home, About, Users. Add a Navbar. Create a dynamic /users/:id route that reads and displays the id from the URL."
+  },
+  {
+    num:"14", chapter:"Chapter 08 — Global State", phase:"Phase 3 — Data & Side Effects",
+    title:"Context API",
+    subtitle:"Share state across the component tree without prop drilling",
+    sections:[
+      {type:"heading",text:"The problem it solves"},
+      {type:"body",text:"Prop drilling is passing props through many layers of components just to reach a deeply nested child. Context lets any component in the tree access shared data directly — like a global store."},
+      {type:"code",text:`<span class="cm">// 1. Create the context</span>
+<span class="kw">const</span> AuthContext = <span class="fn">createContext</span>();
+
+<span class="cm">// 2. Wrap the app with a Provider</span>
+<span class="kw">function</span> <span class="fn">App</span>() {
+  <span class="kw">const</span> [user, setUser] = useState(<span class="kw">null</span>);
+  <span class="kw">return</span> (
+    <span class="tag">&lt;AuthContext.Provider</span> <span class="attr">value</span>={{ user, setUser }}<span class="tag">&gt;</span>
+      <span class="tag">&lt;Dashboard /&gt;</span>
+    <span class="tag">&lt;/AuthContext.Provider&gt;</span>
+  );
+}
+
+<span class="cm">// 3. Consume anywhere — no prop drilling</span>
+<span class="kw">function</span> <span class="fn">NavBar</span>() {
+  <span class="kw">const</span> { user } = <span class="fn">useContext</span>(AuthContext);
+  <span class="kw">return</span> <span class="tag">&lt;p&gt;</span>Hello, {user?.name}<span class="tag">&lt;/p&gt;</span>;
+}`}
+    ],
+    exercise:"Create a ThemeContext that toggles between light and dark mode. A button anywhere in the app can toggle the theme and the whole UI reacts."
+  },
+  {
+    num:"15", chapter:"Chapter 08 — Global State", phase:"Phase 3 — Data & Side Effects",
+    title:"Custom Hooks",
+    subtitle:"Extract reusable logic from components into shareable functions",
+    sections:[
+      {type:"heading",text:"What is a custom hook?"},
+      {type:"body",text:"Any function that uses React hooks and starts with <code>use</code> is a custom hook. They let you extract stateful logic out of components and share it anywhere — like utility functions but for React state."},
+      {type:"code",text:`<span class="cm">// src/hooks/useFetch.js</span>
+<span class="kw">function</span> <span class="fn">useFetch</span>(url) {
+  <span class="kw">const</span> [data, setData]       = useState(<span class="kw">null</span>);
+  <span class="kw">const</span> [loading, setLoading] = useState(<span class="kw">true</span>);
+  <span class="kw">const</span> [error, setError]     = useState(<span class="kw">null</span>);
+
+  useEffect(() => {
+    <span class="fn">fetch</span>(url)
+      .<span class="fn">then</span>(r => r.<span class="fn">json</span>())
+      .<span class="fn">then</span>(d => { setData(d); setLoading(<span class="kw">false</span>); })
+      .<span class="fn">catch</span>(e => { setError(e); setLoading(<span class="kw">false</span>); });
+  }, [url]);
+
+  <span class="kw">return</span> { data, loading, error };
+}
+
+<span class="cm">// Usage — clean and reusable:</span>
+<span class="kw">const</span> { data, loading } = <span class="fn">useFetch</span>(<span class="str">'/api/users'</span>);`}
+    ],
+    exercise:"Create a useLocalStorage hook that works like useState but persists the value to localStorage. The value should survive page refreshes."
+  },
+  {
+    num:"16", chapter:"Chapter 09 — Best Practices", phase:"Phase 4 — Production",
+    title:"Project structure",
+    subtitle:"Organise your React codebase like a professional",
+    sections:[
+      {type:"heading",text:"Recommended folder structure"},
+      {type:"code",text:`src/
+├── components/       <span class="cm"># Reusable UI pieces</span>
+│   ├── ui/           <span class="cm"># Button, Input, Modal, Badge</span>
+│   └── layout/       <span class="cm"># Navbar, Sidebar, Footer</span>
+├── pages/            <span class="cm"># One file per route</span>
+├── hooks/            <span class="cm"># useFetch, useAuth, useForm</span>
+├── context/          <span class="cm"># AuthContext, ThemeContext</span>
+├── services/         <span class="cm"># api.js — all fetch/axios calls</span>
+├── utils/            <span class="cm"># Pure helper functions</span>
+└── assets/           <span class="cm"># Images, fonts, icons`},
+      {type:"hbox",title:"Rules pros follow",items:["One component per file, named same as the file","Keep components under 150 lines — split if bigger","All API calls in /services — never inside components","Custom hooks in /hooks — reuse across the app","Barrel exports (index.js) to clean up import paths"]}
+    ],
+    exercise:"Reorganise your project into the proper folder structure. Create a services/api.js that exports a reusable fetch helper function."
+  },
+  {
+    num:"17", chapter:"Chapter 10 — Build", phase:"Phase 4 — Production",
+    title:"Complete CRUD application",
+    subtitle:"Build a full Create, Read, Update, Delete task manager from scratch",
+    sections:[
+      {type:"heading",text:"What we're building"},
+      {type:"body",text:"A full task manager where you can add tasks, view all tasks, edit a task inline, toggle it done, and delete it. State managed with useState. All four CRUD operations wired up."},
+      {type:"code",text:`<span class="cm">// State and all four operations</span>
+<span class="kw">const</span> [tasks, setTasks] = useState([]);
+
+<span class="cm">// CREATE</span>
+<span class="kw">const</span> <span class="fn">addTask</span> = title =>
+  setTasks([...tasks, { id: Date.now(), title, done: <span class="kw">false</span> }]);
+
+<span class="cm">// READ — just render tasks array with .map()</span>
+
+<span class="cm">// UPDATE — toggle done</span>
+<span class="kw">const</span> <span class="fn">toggleTask</span> = id =>
+  setTasks(tasks.<span class="fn">map</span>(t => t.id===id ? {...t, done: !t.done} : t));
+
+<span class="cm">// UPDATE — edit title</span>
+<span class="kw">const</span> <span class="fn">editTask</span> = (id, title) =>
+  setTasks(tasks.<span class="fn">map</span>(t => t.id===id ? {...t, title} : t));
+
+<span class="cm">// DELETE</span>
+<span class="kw">const</span> <span class="fn">deleteTask</span> = id =>
+  setTasks(tasks.<span class="fn">filter</span>(t => t.id !== id));`}
+    ],
+    exercise:"Build the complete task manager. Must have: add a task (form), list all tasks, toggle done, edit title inline, delete. Style it well."
+  },
+  {
+    num:"18", chapter:"Chapter 11 — Full-Stack", phase:"Phase 4 — Production",
+    title:"React + Laravel API",
+    subtitle:"Connect your React frontend to a Laravel REST API backend",
+    sections:[
+      {type:"heading",text:"The architecture"},
+      {type:"body",text:"Laravel becomes a pure API backend — it returns JSON only, no Blade views. React handles all the UI. They communicate over HTTP. Laravel manages auth, database, and business logic."},
+      {type:"code",text:`<span class="cm"># Laravel .env</span>
+FRONTEND_URL=http://localhost:5173
+
+<span class="cm"># config/cors.php</span>
+<span class="str">'allowed_origins'</span> => [env(<span class="str">'FRONTEND_URL'</span>)],
+
+<span class="cm">// React: src/services/api.js</span>
+<span class="kw">const</span> API = <span class="str">'http://localhost:8000/api'</span>;
+
+<span class="kw">export async function</span> <span class="fn">getTasks</span>() {
+  <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">\`\${API}/tasks\`</span>, {
+    headers: {
+      <span class="str">'Authorization'</span>: <span class="str">\`Bearer \${localStorage.getItem(<span class="str">'token'</span>)}\`</span>
+    }
+  });
+  <span class="kw">return</span> res.<span class="fn">json</span>();
+}`},
+      {type:"hbox",title:"Full-stack connection checklist",items:["CORS config in Laravel must allow localhost:5173","Use Sanctum for token-based API authentication","All fetch calls go through src/services/api.js","Handle 401 errors — redirect to login","Use environment variables for the API base URL"]}
+    ],
+    exercise:"Connect your React CRUD app to Laravel. Create routes for GET/POST/PUT/DELETE /api/tasks. Replace all local state operations with real API calls."
+  }
+];
+
+const SOLUTIONS = {
+  "01": `<ol class="styled"><li>React solves the problem of keeping a changing interface synchronized with changing data without manually selecting and updating DOM nodes.</li><li>The Virtual DOM is React's in-memory description of the UI. React compares the new description with the old one and updates only the real DOM parts that changed.</li><li>React is a library focused mainly on UI. Laravel is a framework that gives you a complete backend structure: routing, controllers, database tools, auth, validation, and more.</li></ol>`,
+  "02": `<pre class="bash">npm create vite@latest react-bootcamp -- --template react
+cd react-bootcamp
+npm install
+npm run dev</pre><p>You should see Vite's local URL, usually <code>http://localhost:5173</code>. Opening it shows the default React + Vite starter page.</p>`,
+  "03": `<pre class="jsx">function App() {
+  const name = "Youssef";
+
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;{name}&lt;/h1&gt;
+      &lt;p&gt;Today: {new Date().toLocaleDateString()}&lt;/p&gt;
+      &lt;p&gt;5 * 8 = {5 * 8}&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}
+
+export default App;</pre>`,
+  "04": `<pre class="jsx">// src/components/ProfileCard.jsx
+function ProfileCard() {
+  return (
+    &lt;div className="profile-card"&gt;
+      &lt;h2&gt;Youssef&lt;/h2&gt;
+      &lt;p&gt;Frontend Developer&lt;/p&gt;
+      &lt;span&gt;Casablanca&lt;/span&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default ProfileCard;
+
+// src/App.jsx
+import ProfileCard from "./components/ProfileCard";
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;ProfileCard /&gt;
+      &lt;ProfileCard /&gt;
+      &lt;ProfileCard /&gt;
+    &lt;/&gt;
+  );
+}</pre>`,
+  "05": `<pre class="jsx">function ProfileCard({ name, role, location = "Morocco" }) {
+  return (
+    &lt;div className="profile-card"&gt;
+      &lt;h2&gt;{name}&lt;/h2&gt;
+      &lt;p&gt;{role}&lt;/p&gt;
+      &lt;span&gt;{location}&lt;/span&gt;
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;&gt;
+      &lt;ProfileCard name="Youssef" role="Developer" /&gt;
+      &lt;ProfileCard name="Sara" role="Designer" location="Rabat" /&gt;
+      &lt;ProfileCard name="Omar" role="Product Manager" location="Casablanca" /&gt;
+    &lt;/&gt;
+  );
+}</pre>`,
+  "06": `<pre class="jsx">import { useState } from "react";
+
+function LikeButton() {
+  const [count, setCount] = useState(0);
+  const [liked, setLiked] = useState(false);
+
+  function handleClick() {
+    setLiked(!liked);
+    setCount(count + 1);
+  }
+
+  return (
+    &lt;button className={liked ? "liked" : ""} onClick={handleClick}&gt;
+      {liked ? "♥" : "♡"} {count}
+    &lt;/button&gt;
+  );
+}</pre>`,
+  "07": `<pre class="jsx">import { useState } from "react";
+
+function ColorBox() {
+  const [color, setColor] = useState("#eeeeee");
+
+  return (
+    &lt;div&gt;
+      &lt;button onClick={() =&gt; setColor("red")}&gt;Red&lt;/button&gt;
+      &lt;button onClick={() =&gt; setColor("blue")}&gt;Blue&lt;/button&gt;
+      &lt;button onClick={() =&gt; setColor("green")}&gt;Green&lt;/button&gt;
+      &lt;div style={{ width: 180, height: 120, background: color }} /&gt;
+    &lt;/div&gt;
+  );
+}</pre>`,
+  "08": `<pre class="jsx">import { useState } from "react";
+
+function SecretToggle() {
+  const [visible, setVisible] = useState(false);
+
+  return (
+    &lt;div&gt;
+      &lt;button onClick={() =&gt; setVisible(!visible)}&gt;
+        {visible ? "Hide" : "Show"}
+      &lt;/button&gt;
+      {visible &amp;&amp; &lt;p&gt;Secret message&lt;/p&gt;}
+    &lt;/div&gt;
+  );
+}</pre>`,
+  "09": `<pre class="jsx">function ProductList() {
+  const products = [
+    { id: 1, name: "Keyboard", price: 39 },
+    { id: 2, name: "Mouse", price: 19 },
+    { id: 3, name: "Monitor", price: 149 },
+    { id: 4, name: "Headset", price: 59 },
+  ];
+
+  return (
+    &lt;div className="products"&gt;
+      {products.map(product =&gt; (
+        &lt;article className="card" key={product.id}&gt;
+          &lt;h2&gt;{product.name}&lt;/h2&gt;
+          &lt;p&gt;Price: {product.price}&lt;/p&gt;
+        &lt;/article&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}</pre>`,
+  "10": `<pre class="jsx">import { useState } from "react";
+
+function RegisterForm() {
+  const [form, setForm] = useState({ name: "", email: "", password: "" });
+  const [submitted, setSubmitted] = useState(null);
+
+  function update(e) {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    setSubmitted(form);
+  }
+
+  return (
+    &lt;&gt;
+      &lt;form onSubmit={handleSubmit}&gt;
+        &lt;input name="name" value={form.name} onChange={update} /&gt;
+        &lt;input name="email" value={form.email} onChange={update} /&gt;
+        &lt;input name="password" type="password" value={form.password} onChange={update} /&gt;
+        &lt;button&gt;Register&lt;/button&gt;
+      &lt;/form&gt;
+      {submitted &amp;&amp; &lt;pre&gt;{JSON.stringify(submitted, null, 2)}&lt;/pre&gt;}
+    &lt;/&gt;
+  );
+}</pre>`,
+  "11": `<pre class="jsx">import { useEffect, useState } from "react";
+
+function Clock() {
+  const [time, setTime] = useState(new Date());
+
+  useEffect(() =&gt; {
+    const id = setInterval(() =&gt; setTime(new Date()), 1000);
+    return () =&gt; clearInterval(id);
+  }, []);
+
+  return &lt;p&gt;{time.toLocaleTimeString()}&lt;/p&gt;;
+}</pre>`,
+  "12": `<pre class="jsx">import { useEffect, useState } from "react";
+
+function Posts() {
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() =&gt; {
+    fetch("https://jsonplaceholder.typicode.com/posts")
+      .then(res =&gt; res.json())
+      .then(data =&gt; setPosts(data.slice(0, 10)))
+      .catch(err =&gt; setError(err.message))
+      .finally(() =&gt; setLoading(false));
+  }, []);
+
+  if (loading) return &lt;p&gt;Loading...&lt;/p&gt;;
+  if (error) return &lt;p&gt;Error: {error}&lt;/p&gt;;
+
+  return posts.map(post =&gt; (
+    &lt;article key={post.id}&gt;
+      &lt;h2&gt;{post.title}&lt;/h2&gt;
+      &lt;p&gt;{post.body}&lt;/p&gt;
+    &lt;/article&gt;
+  ));
+}</pre>`,
+  "13": `<pre class="jsx">import { BrowserRouter, Routes, Route, Link, useParams } from "react-router-dom";
+
+function Navbar() {
+  return (
+    &lt;nav&gt;
+      &lt;Link to="/"&gt;Home&lt;/Link&gt;
+      &lt;Link to="/about"&gt;About&lt;/Link&gt;
+      &lt;Link to="/users"&gt;Users&lt;/Link&gt;
+    &lt;/nav&gt;
+  );
+}
+
+function UserDetail() {
+  const { id } = useParams();
+  return &lt;h1&gt;User ID: {id}&lt;/h1&gt;;
+}
+
+function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Navbar /&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;h1&gt;Home&lt;/h1&gt;} /&gt;
+        &lt;Route path="/about" element={&lt;h1&gt;About&lt;/h1&gt;} /&gt;
+        &lt;Route path="/users" element={&lt;h1&gt;Users&lt;/h1&gt;} /&gt;
+        &lt;Route path="/users/:id" element={&lt;UserDetail /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}</pre>`,
+  "14": `<pre class="jsx">import { createContext, useContext, useState } from "react";
+
+const ThemeContext = createContext();
+
+function ThemeProvider({ children }) {
+  const [theme, setTheme] = useState("light");
+  const toggleTheme = () =&gt; setTheme(theme === "light" ? "dark" : "light");
+  return &lt;ThemeContext.Provider value={{ theme, toggleTheme }}&gt;{children}&lt;/ThemeContext.Provider&gt;;
+}
+
+function ThemeButton() {
+  const { theme, toggleTheme } = useContext(ThemeContext);
+  return &lt;button onClick={toggleTheme}&gt;Current: {theme}&lt;/button&gt;;
+}</pre>`,
+  "15": `<pre class="jsx">import { useState } from "react";
+
+function useLocalStorage(key, initialValue) {
+  const [value, setValue] = useState(() =&gt; {
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : initialValue;
+  });
+
+  function updateValue(nextValue) {
+    setValue(nextValue);
+    localStorage.setItem(key, JSON.stringify(nextValue));
+  }
+
+  return [value, updateValue];
+}</pre>`,
+  "16": `<pre class="bash">src/
+  components/
+    ui/
+    layout/
+  pages/
+  hooks/
+  context/
+  services/
+    api.js
+  utils/
+  assets/</pre><pre class="js">// src/services/api.js
+export async function api(path, options = {}) {
+  const response = await fetch(import.meta.env.VITE_API_URL + path, options);
+  if (!response.ok) throw new Error("API request failed");
+  return response.json();
+}</pre>`,
+  "17": `<pre class="jsx">const [tasks, setTasks] = useState([]);
+const [title, setTitle] = useState("");
+
+function addTask(e) {
+  e.preventDefault();
+  setTasks([...tasks, { id: Date.now(), title, done: false }]);
+  setTitle("");
+}
+
+function toggleTask(id) {
+  setTasks(tasks.map(task =&gt; task.id === id ? { ...task, done: !task.done } : task));
+}
+
+function editTask(id, title) {
+  setTasks(tasks.map(task =&gt; task.id === id ? { ...task, title } : task));
+}
+
+function deleteTask(id) {
+  setTasks(tasks.filter(task =&gt; task.id !== id));
+}</pre><p>Render these with a form, a mapped task list, an edit input for each title, a checkbox or button for done, and a delete button.</p>`,
+  "18": `<pre class="php">// Laravel routes/api.php
+Route::get('/tasks', [TaskController::class, 'index']);
+Route::post('/tasks', [TaskController::class, 'store']);
+Route::put('/tasks/{task}', [TaskController::class, 'update']);
+Route::delete('/tasks/{task}', [TaskController::class, 'destroy']);</pre><pre class="js">// React src/services/tasks.js
+const API = "http://localhost:8000/api/tasks";
+
+export const getTasks = () =&gt; fetch(API).then(r =&gt; r.json());
+export const createTask = task =&gt; fetch(API, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(task),
+}).then(r =&gt; r.json());
+export const updateTask = task =&gt; fetch(API + "/" + task.id, {
+  method: "PUT",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(task),
+}).then(r =&gt; r.json());
+export const deleteTask = id =&gt; fetch(API + "/" + id, { method: "DELETE" });</pre>`
+};
+
+let current = 0;
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function renderNav() {
+  const nav = document.getElementById('nav-list');
+  nav.innerHTML = TOPICS.map((t, i) => `
+    <div class="nav-item${i === current ? ' active' : ''}" onclick="goto(${i})">
+      <span class="nav-num">${i + 1}</span>${t.title}
+    </div>
+  `).join('');
+}
+
+function sectionHtml(section) {
+  if (section.type === 'heading') return `<h2>${section.text}</h2>`;
+  if (section.type === 'body') return `<p>${section.text}</p>`;
+  if (section.type === 'code') return `<pre class="jsx">${section.text}</pre>`;
+  if (section.type === 'hbox') {
+    const items = section.items.map(item => `<li>${item}</li>`).join('');
+    return `<div class="card"><h3>${section.title}</h3><ul class="styled">${items}</ul></div>`;
+  }
+  return '';
+}
+
+function renderContent() {
+  const t = TOPICS[current];
+  const main = document.getElementById('main');
+  const sections = t.sections.map(sectionHtml).join('');
+  const exercise = escapeHtml(t.exercise).replace(/\n/g, '<br>');
+  const solution = SOLUTIONS[t.num] || '<p>Try the task first, then compare your work with the lesson examples.</p>';
+
+  main.innerHTML = `<div class="section active">
+    <div class="topic-header">
+      <div class="topic-eyebrow">${t.chapter}</div>
+      <h1>${t.title}</h1>
+      <div class="topic-subtitle">${t.subtitle}</div>
+    </div>
+    <div class="step-dots" id="dots"></div>
+    <div class="badge badge-blue">${t.phase}</div>
+    ${sections}
+    <div class="exercise-box">
+      <div class="exercise-header" onclick="toggleEx(this)">
+        <span>Mini Exercise - ${t.title}</span>
+        <span class="exercise-toggle">▼</span>
+      </div>
+      <div class="exercise-body">
+        <p><strong>Task:</strong> ${exercise}</p>
+        <div class="solution-btn" onclick="toggleSol(this)">Reveal Solution</div>
+        <div class="solution">${solution}</div>
+      </div>
+    </div>
+  </div>`;
+
+  const dots = main.querySelector('#dots');
+  if (dots) {
+    dots.innerHTML = TOPICS.map((_, i) =>
+      `<div class="step-dot${i === current ? ' active' : i < current ? ' done' : ''}"></div>`
+    ).join('');
+  }
+
+  const pct = Math.round(((current + 1) / TOPICS.length) * 100);
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prev-btn').disabled = current === 0;
+  document.getElementById('next-btn').disabled = current === TOPICS.length - 1;
+  main.scrollTop = 0;
+}
+
+function goto(i) { current = i; renderNav(); renderContent(); }
+function navigate(dir) {
+  if (current + dir >= 0 && current + dir < TOPICS.length) {
+    current += dir; renderNav(); renderContent();
+  }
+}
+function toggleEx(el) {
+  el.classList.toggle('open');
+  el.nextElementSibling.classList.toggle('open');
+}
+function toggleSol(el) {
+  el.nextElementSibling.classList.toggle('open');
+}
+
+renderNav();
+renderContent();
+</script>
+</body>
+</html>
+
+
+
